@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Check Grade — O.K Updates</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+
+  <!------------- Header -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">O.k Updates</a>
+      <nav class="site-nav">
+        <a href="index.html">Home</a>
+        <a class="btn grade-btn" href="secondary.html">Secondary Grade </a>
+        <a class="btn grade-btn" href="polytechnic.html">Polytechnic Grade</a>
+        <a class="btn grade-btn" href="university.html">University Grade</a>
+      </nav>
+    </div>
+  </header>
+
+
+
+
+  <!------------container  -->
+  <main class="container" style="padding-top:36px;padding-bottom:60px;">
+    <h1>Secondary School Grading System</h1>
+    <h3>Enter your details below and click "Check Grade".</h3>
+
+    <section class="result-panel" style="margin-top:18px;">
+      <form id="result-check-form" class="card" style="padding:18px;max-width:520px;">
+        
+
+        <label>Result
+          <input type="number" name="surname" id="result" placeholder="e.g 70" />
+        </label>
+
+
+        <label>Class
+          <select name="Class" id="session">
+            <option value="JSS 1">JSS 1</option>
+            <option value="JSS 2">JSS 2</option>
+            <option value="JSS 3">JSS 3</option>
+            <option value="SS 1">SS 1</option>
+            <option value="SS 2">SS 2</option>
+            <option value="SS 3">SS 3</option>
+          </select>
+        </label>
+
+        <div style="margin-top:12px;display:flex;gap:12px;">
+          <button onclick="checkGradeBtn()" type="button" class="btn primary">Check Grade</button>
+        </div>
+
+      <h3 id="text" style="color: rgb(241, 238, 238);"></h3>
+      
+
+      </form>
+</section>
+  </main>
+
+
+
+
+  <!----------Footer  -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>O.K Updates</h3>
+        <p>© 2026 O.K Updates</p>
+      </div>
+  </footer>
+
+</body>
+<script>
+    function checkGradeBtn(){
+        const score = Number(result.value )
+
+
+    if(score >= 0 && score <40){
+    text.innerHTML = ('Your grade is F- Fail')
+}
+
+    else if(score >= 40 && score <45){
+    text.innerHTML = ('Your grade is E - Fair')
+}
+
+    else if(score >= 45 && score <50){
+    text.innerHTML = ('Your grade is D - Pass')
+}
+
+    else if(score >= 50 && score <60){
+    text.innerHTML = ('Your grade is C - Good')
+}
+
+    else if(score >= 60 && score < 70){
+    text.innerHTML = ('Your grade is B - Very Good')
+}
+
+    else if(score >= 70 && score <= 100){
+    text.innerHTML = ('Your grade is A - Distinction')
+}
+
+    else{
+    text.innerHTML = ('Not In Our Grading System')
+}
+    }
+
+</script>
+</html>

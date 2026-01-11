@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Check Grade — O.K Updates</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+
+  <!------------- Header -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">O.k Updates</a>
+      <nav class="site-nav">
+        <a href="index.html">Home</a>
+        <a class="btn grade-btn" href="secondary.html">Secondary Grade </a>
+        <a class="btn grade-btn" href="polytechnic.html">Polytechnic Grade</a>
+        <a class="btn grade-btn" href="university.html">University Grade</a>
+      </nav>
+    </div>
+  </header>
+
+
+  <!------------container  -->
+  <main class="container" style="padding-top:36px;padding-bottom:60px;">
+    <h1>Polytechnic Grading System</h1>
+    <h3>Enter your details below and click "Check Grade".</h3>
+
+    <section class="result-panel" style="margin-top:18px;">
+      <form id="result-check-form" class="card" style="padding:18px;max-width:520px;">
+        
+
+        <label>CGPA
+          <input type="number" id="result" placeholder="e.g 3.9" />
+        </label>
+
+
+        <label>Session
+          <select name="session" id="session">
+            <option value="2025/2026">2025/2026</option>
+            <option value="2024/2025">2024/2025</option>
+            <option value="2023/2024">2023/2024</option>
+            <option value="2023/2024">2022/2023</option>
+            <option value="2023/2024">2021/2022</option>
+            <option value="2023/2024">2020/2021</option>
+            <option value="2023/2024">2019/2020</option>
+            <option value="2023/2024">2018/2019</option>
+            <option value="2023/2024">2017/2018</option>
+          </select>
+        </label>
+
+        <div style="margin-top:12px;display:flex;gap:12px;">
+          <button onclick="checkGradeBtn()" type="button" class="btn primary">Check Grade</button>
+        </div>
+
+        <h3 id="text" style="color: rgb(241, 238, 238); margin-left: 120px;"></h3>
+
+      
+
+      </form>
+</section>
+  </main>
+
+
+  <!----------Footer  -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>O.K Updates</h3>
+        <p>© 2026 O.K Updates</p>
+      </div>
+  </footer>
+
+</body>
+
+
+<script>
+  function checkGradeBtn(){
+    const score = Number(result.value)
+
+    if (score >= 0  && score < 2){
+      text.innerHTML= ('Fail-Advice To Withdraw')
+    }
+    else if(score >= 2 && score < 2.5){
+      text.innerHTML = ('Pass')
+    }
+    else if(score >= 2.5 && score < 3.5){
+      text.innerHTML = ('Lower Credit')
+    }
+    else if(score >= 3 && score < 3.5){
+      text.innerHTML = ('Upper Credit')
+    }
+    else if(score >= 3.5 && score <= 4.0){
+      text.innerHTML = ('Distinction')
+    }
+    else{
+      text.innerHTML = ('Not In The Grading System')
+    }
+  }
+</script>
+</html>
